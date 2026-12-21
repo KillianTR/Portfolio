@@ -1,17 +1,25 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FiDownload, FiMenu, FiX, FiSun, FiMoon } from "react-icons/fi";
+import { FiDownload, FiMenu, FiX, FiGlobe, FiSun, FiMoon, FiChevronDown, FiCheck } from "react-icons/fi";
 import { useApp } from "../context/AppContext";
 import { translations } from "../translations/translations";
+
+const LANG_OPTIONS = [
+  { code: "en", short: "EN", label: "English" },
+  { code: "es", short: "ES", label: "Español" },
+  { code: "ca", short: "CA", label: "Català" },
+];
 
 function Navbar({ onOpenCvModal }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
+  const langDropdownRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
-  const { lang, theme, toggleTheme } = useApp();
+  const { lang, setLang, theme, toggleTheme } = useApp();
   const t = translations[lang] || translations.en;
 
   useEffect(() => {
@@ -48,6 +56,25 @@ function Navbar({ onOpenCvModal }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [location.pathname]);
 
+  // Close language dropdown on outside click or Escape
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const handleClickOutside = (e) => {
+      if (langDropdownRef.current && !langDropdownRef.current.contains(e.target)) {
+        setLangMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setLangMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [langMenuOpen]);
+
   const handleNavClick = (hash) => {
     setMobileMenuOpen(false);
     const targetId = hash.replace("#", "");
@@ -62,6 +89,40 @@ function Navbar({ onOpenCvModal }) {
     }
   };
 
+  const handleSelectLang = (code) => {
+    setLang(code);
+    setLangMenuOpen(false);
+  };
+
+  const themeTitle =
+    lang === "es"
+      ? theme === "dark"
+        ? "Cambiar a modo claro"
+        : "Cambiar a modo oscuro"
+      : lang === "ca"
+      ? theme === "dark"
+        ? "Canviar a mode clar"
+        : "Canviar a mode fosc"
+      : theme === "dark"
+      ? "Switch to light mode"
+      : "Switch to dark mode";
+
+  const themeMobileLabel =
+    lang === "es"
+      ? theme === "dark"
+        ? "Modo claro"
+        : "Modo oscuro"
+      : lang === "ca"
+      ? theme === "dark"
+        ? "Mode clar"
+        : "Mode fosc"
+      : theme === "dark"
+      ? "Light mode"
+      : "Dark mode";
+
+  const langAriaLabel =
+    lang === "es" ? "Cambiar idioma" : lang === "ca" ? "Canviar idioma" : "Change language";
+
   return (
     <header className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}>
       <div className="navbar-inner">
@@ -73,7 +134,7 @@ function Navbar({ onOpenCvModal }) {
           />
         </Link>
 
-        {/* Desktop navigation links with active section detection */}
+        {/* Desktop navigation links */}
         <nav className="navbar-links">
           <button
             onClick={() => handleNavClick("#inicio")}
@@ -131,7 +192,7 @@ function Navbar({ onOpenCvModal }) {
           </Link>
         </nav>
 
-        {/* Right actions: Contact, Theme Toggle, and Download CV */}
+        {/* Right actions: Contact, Language Selector (EN/ES/CA), Light/Dark Theme, and Download CV */}
         <div className="navbar-actions">
           <button
             onClick={() => handleNavClick("#contacto")}
@@ -140,12 +201,50 @@ function Navbar({ onOpenCvModal }) {
             <span className="nav-btn-text">{t.nav.contact}</span>
           </button>
 
+          {/* Language Selector (EN / ES / CA) right next to Light/Dark mode */}
+          <div className="lang-dropdown-wrap" ref={langDropdownRef}>
+            <button
+              type="button"
+              onClick={() => setLangMenuOpen((prev) => !prev)}
+              className={`btn-header-control btn-lang-toggle ${langMenuOpen ? "open" : ""}`}
+              title={langAriaLabel}
+              aria-label={langAriaLabel}
+              aria-expanded={langMenuOpen}
+              aria-haspopup="listbox"
+            >
+              <FiGlobe className="header-control-icon" />
+              <span className="lang-code-text">{lang.toUpperCase()}</span>
+              <FiChevronDown className={`lang-chevron-icon ${langMenuOpen ? "rotated" : ""}`} />
+            </button>
+
+            {langMenuOpen && (
+              <div className="lang-dropdown-menu" role="listbox" aria-label={langAriaLabel}>
+                {LANG_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    role="option"
+                    aria-selected={lang === opt.code}
+                    onClick={() => handleSelectLang(opt.code)}
+                    className={`lang-dropdown-item ${lang === opt.code ? "active" : ""}`}
+                  >
+                    <span className="lang-item-left">
+                      <span className="lang-item-code">{opt.short}</span>
+                      <span className="lang-item-label">{opt.label}</span>
+                    </span>
+                    {lang === opt.code && <FiCheck className="lang-item-check" />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* Light / Dark Mode Switch */}
           <button
             onClick={toggleTheme}
             className="btn-header-control btn-theme-toggle"
-            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            aria-label="Toggle color theme"
+            title={themeTitle}
+            aria-label={themeTitle}
           >
             {theme === "dark" ? (
               <FiSun className="header-control-icon theme-sun-icon" />
@@ -158,7 +257,7 @@ function Navbar({ onOpenCvModal }) {
             <button
               onClick={onOpenCvModal}
               className="btn-cv-navbar"
-              aria-label="Download resume"
+              aria-label={t.nav.cvBtn}
             >
               <FiDownload style={{ marginRight: 6 }} />
               {t.nav.cvBtn}
@@ -178,18 +277,32 @@ function Navbar({ onOpenCvModal }) {
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="mobile-dropdown-menu">
-          {/* Mobile theme control */}
+          {/* Mobile language selector & theme toggle */}
           <div className="mobile-controls-row">
+            <div className="mobile-lang-switcher" role="group" aria-label={langAriaLabel}>
+              <FiGlobe className="mobile-lang-globe" />
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => handleSelectLang(opt.code)}
+                  className={`mobile-lang-chip ${lang === opt.code ? "active" : ""}`}
+                >
+                  {opt.short}
+                </button>
+              ))}
+            </div>
+
             <button onClick={toggleTheme} className="mobile-control-pill">
               {theme === "dark" ? (
                 <>
                   <FiSun style={{ marginRight: 6, color: "#facc15" }} />
-                  <span>Light mode</span>
+                  <span>{themeMobileLabel}</span>
                 </>
               ) : (
                 <>
                   <FiMoon style={{ marginRight: 6, color: "#38bdf8" }} />
-                  <span>Dark mode</span>
+                  <span>{themeMobileLabel}</span>
                 </>
               )}
             </button>

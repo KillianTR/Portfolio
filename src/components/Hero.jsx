@@ -32,19 +32,24 @@ function Hero({ onOpenCvModal }) {
     },
     {
       title: "DTM HUD & GT Challenge (Assetto Corsa)",
-      category: "Telemetry",
+      category: lang === "es" ? "Telemetría" : lang === "ca" ? "Telemetria" : "Telemetry",
       image: "/dtm-hud-preview.png",
       link: "https://www.patreon.com/Vznum/posts/minimalist-hud-3-173945006",
     },
     {
-      title: "Karting Calafat (3D Track)",
+      title:
+        lang === "es"
+          ? "Karting Calafat (Circuito 3D)"
+          : lang === "ca"
+          ? "Karting Calafat (Circuit 3D)"
+          : "Karting Calafat (3D Track)",
       category: "Blender 3D",
       image: "/karting-calafat-preview.jpg",
       link: "https://www.overtake.gg/downloads/karting-calafat.88434/",
     },
     {
       title: "Pomodoro Timer (Vercel Style)",
-      category: "Productivity",
+      category: lang === "es" ? "Productividad" : lang === "ca" ? "Productivitat" : "Productivity",
       image: "/pomodoro-timer-screenshot.png",
       link: "https://pomodoro-timer-killiantr.vercel.app",
     },
@@ -162,8 +167,8 @@ function Hero({ onOpenCvModal }) {
             <button
               onClick={onOpenCvModal}
               className="victor-social-btn cv-btn"
-              aria-label="Download Resume (PDF)"
-              title="Download CV (PDF)"
+              aria-label={t.hero.ctaCv}
+              title={t.hero.ctaCv}
             >
               <FiDownload className="victor-social-icon" />
             </button>
@@ -172,7 +177,10 @@ function Hero({ onOpenCvModal }) {
       </div>
 
       {/* Snapshot Scroller / Marquee Showcase */}
-      <div className="victor-scroller-wrap" aria-label="Projects Showcase">
+      <div
+        className="victor-scroller-wrap"
+        aria-label={lang === "es" ? "Galería de proyectos" : lang === "ca" ? "Galeria de projectes" : "Projects Showcase"}
+      >
         <div className="victor-scroller-track">
           <div className="victor-scroller-group">
             {snapshots.map((item, idx) => (

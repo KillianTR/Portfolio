@@ -20,15 +20,137 @@ import { getFormSubmitUrl } from "../config/contactConfig";
 
 const VALID_PINS = ["KTR2026", "ktr2026", "2026"];
 
+const modalCopy = {
+  en: {
+    missingFields: "Please enter your full name, company, and contact email.",
+    accessGranted: "Access granted! You can now download or preview the resume version you prefer.",
+    pinSuccess: "PIN verified! Resume unlocked.",
+    pinError: "Invalid PIN code. If you don't have one, identify yourself via the Company / Recruiter tab.",
+    downloadStarted: (v) => `Download started (${v}). Thank you for your interest!`,
+    closeAria: "Close modal",
+    titleUnlocked: "Resume Unlocked",
+    titleLocked: "Secure Resume Access",
+    descUnlocked: "Select the resume version you would like to preview or download:",
+    descLocked: "For privacy and GDPR personal data protection, the full resume is protected against anonymous downloads and bots.",
+    tabRecruiter: "Company / Recruiter",
+    tabPin: "PIN Access",
+    nameLabel: "Full Name *",
+    namePlaceholder: "e.g. Laura Martinez",
+    companyLabel: "Company or Organization *",
+    companyPlaceholder: "e.g. Tech Talent / InnoLab",
+    emailLabel: "Contact Email *",
+    emailPlaceholder: "laura@company.com",
+    reasonLabel: "Reason for Inquiry",
+    reasons: {
+      selection: "Hiring Process / Job Offer",
+      consulting: "Freelance Project / Consulting",
+      review: "Profile Review / Networking",
+      other: "Other professional inquiry",
+    },
+    verifying: "Verifying access...",
+    verifyBtn: "Verify & Unlock CV",
+    gdpr: "Your details are encrypted over HTTPS and never shared with third parties. I will receive an automated notification of your request.",
+    pinExplainer: "If we have already connected on LinkedIn, in an interview, or by phone and you have an access code, enter it below:",
+    pinPlaceholder: "Enter PIN code...",
+    unlockBtn: "Unlock",
+    pinHelp: "Don't have a code? Use the Company / Recruiter tab to verify in 10 seconds.",
+    verifiedTag: "Verified",
+    downloadPdf: "Download PDF",
+    viewBrowser: "View in Browser",
+    lockSession: "Lock CV session",
+    contactLink: "Go to contact form",
+    closeBtn: "Close",
+  },
+  es: {
+    missingFields: "Por favor, completa tu nombre, empresa y correo de contacto.",
+    accessGranted: "¡Acceso concedido! Ya puedes descargar el currículum en la versión que prefieras.",
+    pinSuccess: "¡PIN verificado con éxito! Currículum desbloqueado.",
+    pinError: "Código PIN no válido. Si no dispones de código, identifícate en la pestaña de Empresa / Reclutador.",
+    downloadStarted: (v) => `Descarga iniciada (${v}). ¡Muchas gracias por tu interés profesional!`,
+    closeAria: "Cerrar ventana",
+    titleUnlocked: "Currículum Desbloqueado",
+    titleLocked: "Acceso Seguro al Currículum",
+    descUnlocked: "Selecciona la versión del CV que deseas consultar o descargar:",
+    descLocked: "Por seguridad y protección de datos personales (RGPD), el currículum completo está protegido contra descargas anónimas y bots.",
+    tabRecruiter: "Empresa / Reclutador",
+    tabPin: "Acceso con PIN",
+    nameLabel: "Tu Nombre y Apellidos *",
+    namePlaceholder: "Ej: Laura Martínez",
+    companyLabel: "Empresa u Organización *",
+    companyPlaceholder: "Ej: Tech Talent / InnoLab",
+    emailLabel: "Email de Contacto *",
+    emailPlaceholder: "laura@empresa.com",
+    reasonLabel: "Motivo de la consulta",
+    reasons: {
+      selection: "Proceso de Selección / Oferta",
+      consulting: "Proyecto Freelance / Consultoría",
+      review: "Revisión de Perfil / Networking",
+      other: "Otro motivo profesional",
+    },
+    verifying: "Verificando acceso...",
+    verifyBtn: "Verificar y Desbloquear CV",
+    gdpr: "Tus datos se transmiten de forma cifrada (HTTPS) y no se comparten con terceros. Recibiré un aviso automático con los datos de tu consulta.",
+    pinExplainer: "Si ya hemos tenido contacto previo por LinkedIn, entrevista o llamada y dispones del código de acceso personal, introdúcelo aquí:",
+    pinPlaceholder: "Introduce el código PIN...",
+    unlockBtn: "Desbloquear",
+    pinHelp: "¿No tienes código? Utiliza la pestaña de Empresa / Reclutador para identificarte en 10 segundos.",
+    verifiedTag: "Verificado",
+    downloadPdf: "Descargar PDF",
+    viewBrowser: "Ver en Navegador",
+    lockSession: "Bloquear sesión de CV",
+    contactLink: "Ir al formulario de contacto",
+    closeBtn: "Cerrar ventana",
+  },
+  ca: {
+    missingFields: "Si us plau, completa el teu nom, empresa i correu de contacte.",
+    accessGranted: "Accés concedit! Ja pots descarregar el currículum en la versió que prefereixis.",
+    pinSuccess: "PIN verificat amb èxit! Currículum desbloquejat.",
+    pinError: "Codi PIN no vàlid. Si no disposes de codi, identifica't a la pestanya d'Empresa / Reclutador.",
+    downloadStarted: (v) => `Descàrrega iniciada (${v}). Moltes gràcies pel teu interès professional!`,
+    closeAria: "Tancar finestra",
+    titleUnlocked: "Currículum Desbloquejat",
+    titleLocked: "Accés Segur al Currículum",
+    descUnlocked: "Selecciona la versió del CV que vols consultar o descarregar:",
+    descLocked: "Per seguretat i protecció de dades personals (RGPD), el currículum complet està protegit contra descàrregues anònimes i bots.",
+    tabRecruiter: "Empresa / Reclutador",
+    tabPin: "Accés amb PIN",
+    nameLabel: "El teu Nom i Cognoms *",
+    namePlaceholder: "Ex: Laura Martínez",
+    companyLabel: "Empresa o Organització *",
+    companyPlaceholder: "Ex: Tech Talent / InnoLab",
+    emailLabel: "Email de Contacte *",
+    emailPlaceholder: "laura@empresa.cat",
+    reasonLabel: "Motiu de la consulta",
+    reasons: {
+      selection: "Procés de Selecció / Oferta",
+      consulting: "Projecte Freelance / Consultoria",
+      review: "Revisió de Perfil / Networking",
+      other: "Un altre motiu professional",
+    },
+    verifying: "Verificant accés...",
+    verifyBtn: "Verificar i Desbloquejar CV",
+    gdpr: "Les teves dades es transmeten de forma xifrada (HTTPS) i no es comparteixen amb tercers. Rebré un avís automàtic amb les dades de la teva consulta.",
+    pinExplainer: "Si ja hem tingut contacte previ per LinkedIn, entrevista o trucada i disposes del codi d'accés personal, introdueix-lo aquí:",
+    pinPlaceholder: "Introdueix el codi PIN...",
+    unlockBtn: "Desbloquejar",
+    pinHelp: "No tens codi? Fes servir la pestanya d'Empresa / Reclutador per identificar-te en 10 segons.",
+    verifiedTag: "Verificat",
+    downloadPdf: "Descarregar PDF",
+    viewBrowser: "Veure al Navegador",
+    lockSession: "Bloquejar sessió de CV",
+    contactLink: "Anar al formulari de contacte",
+    closeBtn: "Tancar finestra",
+  },
+};
+
 function CvModal({ isOpen, onClose }) {
   const { lang } = useApp();
   const t = translations[lang] || translations.en;
+  const copy = modalCopy[lang] || modalCopy.en;
 
-  // Session authorization state
   const [isAuthorized, setIsAuthorized] = useState(false);
-  const [activeTab, setActiveTab] = useState("recruiter"); // "recruiter" | "pin"
+  const [activeTab, setActiveTab] = useState("recruiter");
 
-  // Recruiter form state
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -37,11 +159,9 @@ function CvModal({ isOpen, onClose }) {
     honeypot: "",
   });
 
-  // PIN quick access state
   const [pinInput, setPinInput] = useState("");
   const [pinError, setPinError] = useState("");
 
-  // Loading & feedback state
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [downloadSuccessAlert, setDownloadSuccessAlert] = useState("");
@@ -55,7 +175,6 @@ function CvModal({ isOpen, onClose }) {
     }
   }, [isOpen]);
 
-  // Lock body scroll and close on Escape key
   useEffect(() => {
     if (isOpen) {
       const originalOverflow = document.body.style.overflow;
@@ -82,7 +201,7 @@ function CvModal({ isOpen, onClose }) {
     setFormError("");
 
     if (!formData.name.trim() || !formData.company.trim() || !formData.email.trim()) {
-      setFormError("Please enter your full name, company, and contact email.");
+      setFormError(copy.missingFields);
       return;
     }
 
@@ -95,14 +214,7 @@ function CvModal({ isOpen, onClose }) {
     setIsSubmitting(true);
 
     try {
-      const reasonsMap = {
-        selection: "Hiring Process / Job Offer",
-        consulting: "IT Consulting / Software Project",
-        review: "Profile Review / Networking",
-        other: "Other professional inquiry",
-      };
-
-      const reasonText = reasonsMap[formData.reason] || formData.reason;
+      const reasonText = copy.reasons[formData.reason] || formData.reason;
 
       await fetch(getFormSubmitUrl(), {
         method: "POST",
@@ -126,9 +238,7 @@ function CvModal({ isOpen, onClose }) {
       sessionStorage.setItem("ktr_recruiter_name", formData.name.trim());
       sessionStorage.setItem("ktr_recruiter_company", formData.company.trim());
       setIsAuthorized(true);
-      setDownloadSuccessAlert(
-        "Access granted! You can now download or preview the resume version you prefer."
-      );
+      setDownloadSuccessAlert(copy.accessGranted);
     } catch (err) {
       sessionStorage.setItem("ktr_cv_authorized", "true");
       setIsAuthorized(true);
@@ -146,11 +256,9 @@ function CvModal({ isOpen, onClose }) {
       sessionStorage.setItem("ktr_cv_authorized", "true");
       sessionStorage.setItem("ktr_recruiter_company", "Verified PIN Access");
       setIsAuthorized(true);
-      setDownloadSuccessAlert("PIN verified! Resume unlocked.");
+      setDownloadSuccessAlert(copy.pinSuccess);
     } else {
-      setPinError(
-        "Invalid PIN code. If you don't have one, identify yourself via the Company / Recruiter tab."
-      );
+      setPinError(copy.pinError);
     }
   };
 
@@ -174,42 +282,32 @@ function CvModal({ isOpen, onClose }) {
       }).catch(() => {});
     } catch (_) {}
 
-    setDownloadSuccessAlert(
-      `Download started (${version}). Thank you for your interest!`
-    );
+    setDownloadSuccessAlert(copy.downloadStarted(version));
   };
 
   return (
     <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
       <div className="modal-content modal-content-secure" onClick={(e) => e.stopPropagation()}>
-        {/* Close button */}
         <button
           className="modal-close-btn"
           onClick={onClose}
-          aria-label="Close modal"
+          aria-label={copy.closeAria}
           type="button"
         >
           <FiX />
         </button>
 
         <div className="modal-scrollable-inner">
-          {/* Header with security state */}
           <div className="modal-header">
             <div className={`modal-icon-badge ${isAuthorized ? "authorized" : "protected"}`}>
               {isAuthorized ? <FiUnlock /> : <FiLock />}
             </div>
-            <h2>{isAuthorized ? "Resume Unlocked" : "Secure Resume Access"}</h2>
-            <p>
-              {isAuthorized
-                ? "Select the resume version you would like to preview or download:"
-                : "For privacy and GDPR personal data protection, the full resume is protected against anonymous downloads and bots."}
-            </p>
+            <h2>{isAuthorized ? copy.titleUnlocked : copy.titleLocked}</h2>
+            <p>{isAuthorized ? copy.descUnlocked : copy.descLocked}</p>
           </div>
 
-          {/* NOT AUTHORIZED: Verification form or PIN */}
           {!isAuthorized ? (
             <div className="cv-security-gate-wrapper">
-              {/* Mode selector: Recruiter vs PIN */}
               <div className="cv-security-tabs">
                 <button
                   type="button"
@@ -217,7 +315,7 @@ function CvModal({ isOpen, onClose }) {
                   onClick={() => setActiveTab("recruiter")}
                 >
                   <FiBriefcase style={{ marginRight: 6 }} />
-                  <span>Company / Recruiter</span>
+                  <span>{copy.tabRecruiter}</span>
                 </button>
                 <button
                   type="button"
@@ -225,24 +323,23 @@ function CvModal({ isOpen, onClose }) {
                   onClick={() => setActiveTab("pin")}
                 >
                   <FiKey style={{ marginRight: 6 }} />
-                  <span>PIN Access</span>
+                  <span>{copy.tabPin}</span>
                 </button>
               </div>
 
-              {/* Tab 1: Professional Identification */}
               {activeTab === "recruiter" && (
                 <form onSubmit={handleRecruiterSubmit} className="cv-recruiter-gate-form">
                   <div className="cv-gate-input-row">
                     <div className="cv-gate-field">
                       <label htmlFor="gate-name">
                         <FiUser style={{ marginRight: 6 }} />
-                        Full Name *
+                        {copy.nameLabel}
                       </label>
                       <input
                         id="gate-name"
                         type="text"
                         required
-                        placeholder="e.g. Laura Martinez"
+                        placeholder={copy.namePlaceholder}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="cv-gate-input"
@@ -252,13 +349,13 @@ function CvModal({ isOpen, onClose }) {
                     <div className="cv-gate-field">
                       <label htmlFor="gate-company">
                         <FiBriefcase style={{ marginRight: 6 }} />
-                        Company or Organization *
+                        {copy.companyLabel}
                       </label>
                       <input
                         id="gate-company"
                         type="text"
                         required
-                        placeholder="e.g. Tech Talent / InnoLab"
+                        placeholder={copy.companyPlaceholder}
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         className="cv-gate-input"
@@ -270,13 +367,13 @@ function CvModal({ isOpen, onClose }) {
                     <div className="cv-gate-field">
                       <label htmlFor="gate-email">
                         <FiMail style={{ marginRight: 6 }} />
-                        Contact Email *
+                        {copy.emailLabel}
                       </label>
                       <input
                         id="gate-email"
                         type="email"
                         required
-                        placeholder="laura@company.com"
+                        placeholder={copy.emailPlaceholder}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="cv-gate-input"
@@ -286,7 +383,7 @@ function CvModal({ isOpen, onClose }) {
                     <div className="cv-gate-field">
                       <label htmlFor="gate-reason">
                         <FiHelpCircle style={{ marginRight: 6 }} />
-                        Reason for Inquiry
+                        {copy.reasonLabel}
                       </label>
                       <select
                         id="gate-reason"
@@ -294,15 +391,14 @@ function CvModal({ isOpen, onClose }) {
                         onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
                         className="cv-gate-select"
                       >
-                        <option value="selection">Hiring Process / Job Offer</option>
-                        <option value="consulting">Freelance Project / Consulting</option>
-                        <option value="review">Profile Review / Networking</option>
-                        <option value="other">Other professional inquiry</option>
+                        <option value="selection">{copy.reasons.selection}</option>
+                        <option value="consulting">{copy.reasons.consulting}</option>
+                        <option value="review">{copy.reasons.review}</option>
+                        <option value="other">{copy.reasons.other}</option>
                       </select>
                     </div>
                   </div>
 
-                  {/* Anti-spam honeypot */}
                   <input
                     type="text"
                     name="user_website_check"
@@ -323,11 +419,11 @@ function CvModal({ isOpen, onClose }) {
                   <div className="cv-gate-submit-wrap">
                     <button type="submit" disabled={isSubmitting} className="btn-primary cv-gate-btn">
                       {isSubmitting ? (
-                        <span>Verifying access...</span>
+                        <span>{copy.verifying}</span>
                       ) : (
                         <>
                           <FiUnlock style={{ marginRight: 8 }} />
-                          <span>Verify & Unlock CV</span>
+                          <span>{copy.verifyBtn}</span>
                         </>
                       )}
                     </button>
@@ -335,24 +431,19 @@ function CvModal({ isOpen, onClose }) {
 
                   <p className="cv-gdpr-notice">
                     <FiShield style={{ marginRight: 6, color: "var(--accent)", flexShrink: 0 }} />
-                    <span>
-                      Your details are encrypted over HTTPS and never shared with third parties. I will receive an automated notification of your request.
-                    </span>
+                    <span>{copy.gdpr}</span>
                   </p>
                 </form>
               )}
 
-              {/* Tab 2: Quick PIN Access */}
               {activeTab === "pin" && (
                 <form onSubmit={handlePinSubmit} className="cv-pin-gate-form">
-                  <p className="cv-pin-explainer">
-                    If we have already connected on LinkedIn, in an interview, or by phone and you have an access code, enter it below:
-                  </p>
+                  <p className="cv-pin-explainer">{copy.pinExplainer}</p>
 
                   <div className="cv-pin-input-group">
                     <input
                       type="password"
-                      placeholder="Enter PIN code..."
+                      placeholder={copy.pinPlaceholder}
                       value={pinInput}
                       onChange={(e) => {
                         setPinInput(e.target.value);
@@ -363,7 +454,7 @@ function CvModal({ isOpen, onClose }) {
                     />
                     <button type="submit" className="btn-primary cv-pin-submit-btn">
                       <FiUnlock style={{ marginRight: 6 }} />
-                      Unlock
+                      {copy.unlockBtn}
                     </button>
                   </div>
 
@@ -376,15 +467,12 @@ function CvModal({ isOpen, onClose }) {
 
                   <div className="cv-pin-help-note">
                     <FiHelpCircle style={{ marginRight: 6 }} />
-                    <span>
-                      Don't have a code? Use the Company / Recruiter tab to verify in 10 seconds.
-                    </span>
+                    <span>{copy.pinHelp}</span>
                   </div>
                 </form>
               )}
             </div>
           ) : (
-            /* AUTHORIZED: CV Download Cards */
             <div className="cv-unlocked-container">
               {downloadSuccessAlert && (
                 <div className="cv-download-alert">
@@ -394,12 +482,11 @@ function CvModal({ isOpen, onClose }) {
               )}
 
               <div className="cv-options-grid">
-                {/* Catalan Version */}
                 <div className="cv-option-card">
                   <div className="cv-card-top-badge">
                     <span className="cv-lang-chip">CA</span>
                     <span className="cv-security-tag">
-                      <FiShield style={{ marginRight: 4 }} /> Verified
+                      <FiShield style={{ marginRight: 4 }} /> {copy.verifiedTag}
                     </span>
                   </div>
                   <h3 className="cv-card-clean-title">{t.cvModal.catalaTitle}</h3>
@@ -413,7 +500,7 @@ function CvModal({ isOpen, onClose }) {
                       rel="noreferrer"
                       onClick={() => trackSpecificDownload("Catalan")}
                     >
-                      <FiDownload /> Download PDF
+                      <FiDownload /> {copy.downloadPdf}
                     </a>
                     <a
                       href="/cv-killian-torrell-ca.pdf"
@@ -422,17 +509,16 @@ function CvModal({ isOpen, onClose }) {
                       className="btn-cv-preview"
                       onClick={() => trackSpecificDownload("Preview Catalan")}
                     >
-                      <FiExternalLink /> View in Browser
+                      <FiExternalLink /> {copy.viewBrowser}
                     </a>
                   </div>
                 </div>
 
-                {/* Spanish Version */}
                 <div className="cv-option-card">
                   <div className="cv-card-top-badge">
                     <span className="cv-lang-chip">ES</span>
                     <span className="cv-security-tag">
-                      <FiShield style={{ marginRight: 4 }} /> Verified
+                      <FiShield style={{ marginRight: 4 }} /> {copy.verifiedTag}
                     </span>
                   </div>
                   <h3 className="cv-card-clean-title">{t.cvModal.castellanoTitle}</h3>
@@ -446,7 +532,7 @@ function CvModal({ isOpen, onClose }) {
                       rel="noreferrer"
                       onClick={() => trackSpecificDownload("Spanish")}
                     >
-                      <FiDownload /> Download PDF
+                      <FiDownload /> {copy.downloadPdf}
                     </a>
                     <a
                       href="/cv-killian-torrell-es.pdf"
@@ -455,7 +541,7 @@ function CvModal({ isOpen, onClose }) {
                       className="btn-cv-preview"
                       onClick={() => trackSpecificDownload("Preview Spanish")}
                     >
-                      <FiExternalLink /> View in Browser
+                      <FiExternalLink /> {copy.viewBrowser}
                     </a>
                   </div>
                 </div>
@@ -472,22 +558,21 @@ function CvModal({ isOpen, onClose }) {
                   }}
                 >
                   <FiLock style={{ marginRight: 6 }} />
-                  <span>Lock CV session</span>
+                  <span>{copy.lockSession}</span>
                 </button>
               </div>
             </div>
           )}
 
-          {/* Modal Footer */}
           <div className="modal-footer-note">
             <span>{t.cvModal.note}</span>
             <div className="modal-footer-actions">
               <a href="#contacto" onClick={onClose} className="modal-contact-link">
-                Go to contact form
+                {copy.contactLink}
               </a>
               <button onClick={onClose} className="btn-modal-close-bottom" type="button">
                 <FiX style={{ marginRight: 6 }} />
-                Close
+                {copy.closeBtn}
               </button>
             </div>
           </div>

@@ -8,6 +8,29 @@ function Footer({ onOpenCvModal }) {
   const { lang } = useApp();
   const t = translations[lang] || translations.en;
 
+  const tagline =
+    lang === "es"
+      ? "Desarrollador Web Full Stack & Técnico Informático • Reus, Tarragona."
+      : lang === "ca"
+      ? "Desenvolupador Web Full Stack & Tècnic Informàtic • Reus, Tarragona."
+      : "Full-Stack Developer & Software Builder • Reus, Tarragona.";
+
+  const navHeading = lang === "es" ? "Navegación" : lang === "ca" ? "Navegació" : "Navigation";
+  const socialHeading =
+    lang === "es" ? "Contacto & Redes" : lang === "ca" ? "Contacte & Xarxes" : "Contact & Socials";
+  const contactFormLabel =
+    lang === "es"
+      ? "Formulario de Contacto"
+      : lang === "ca"
+      ? "Formulari de Contacte"
+      : "Contact Form";
+  const motto =
+    lang === "es"
+      ? '"Mejorando un 1% cada día"'
+      : lang === "ca"
+      ? '"Millorant un 1% cada dia"'
+      : '"Getting 1% better every day"';
+
   return (
     <footer className="footer">
       <div className="footer-content">
@@ -16,13 +39,11 @@ function Footer({ onOpenCvModal }) {
             <img src="/KTR-logo.png" alt="Killian Logo" className="footer-logo-img" />
             <span className="footer-name">Killian Torrell Fernández</span>
           </div>
-          <p className="footer-tagline">
-            Full-Stack Developer & Software Builder • Reus, Tarragona.
-          </p>
+          <p className="footer-tagline">{tagline}</p>
         </div>
 
         <div className="footer-nav-col">
-          <h4>Navigation</h4>
+          <h4>{navHeading}</h4>
           <a href="#inicio">{t.nav.home}</a>
           <a href="#trayectoria">{t.nav.journey}</a>
           <a href="#proyectos">{t.nav.projects}</a>
@@ -34,7 +55,7 @@ function Footer({ onOpenCvModal }) {
         </div>
 
         <div className="footer-social-col">
-          <h4>Contact & Socials</h4>
+          <h4>{socialHeading}</h4>
           <div className="footer-social-links">
             <a
               href="https://www.linkedin.com/in/killiantorrell/"
@@ -65,7 +86,7 @@ function Footer({ onOpenCvModal }) {
               <SiPatreon style={{ color: "#ff424d", marginRight: 6 }} /> Patreon
             </a>
             <a href="#contacto">
-              <FiMail style={{ color: "#38bdf8", marginRight: 6 }} /> Contact Form
+              <FiMail style={{ color: "#38bdf8", marginRight: 6 }} /> {contactFormLabel}
             </a>
           </div>
 
@@ -80,7 +101,7 @@ function Footer({ onOpenCvModal }) {
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} Killian Torrell Fernández. React & Vite.</p>
         <p className="footer-motto">
-          "Getting 1% better every day"
+          {motto}
           <FiHeart style={{ color: "#f43f5e", marginLeft: 6, verticalAlign: "middle" }} />
         </p>
       </div>

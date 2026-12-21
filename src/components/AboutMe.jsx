@@ -7,6 +7,20 @@ function AboutMe() {
   const { lang } = useApp();
   const t = translations[lang] || translations.en;
 
+  const locationText =
+    lang === "es"
+      ? "Reus, Tarragona (Cataluña, España)"
+      : lang === "ca"
+      ? "Reus, Tarragona (Catalunya, Espanya)"
+      : "Reus, Tarragona (Catalonia, Spain)";
+
+  const statusText =
+    lang === "es"
+      ? "Disponible para trabajar"
+      : lang === "ca"
+      ? "Disponible per treballar"
+      : "Available for work";
+
   return (
     <section className="section about-me-section" id="sobre-mi">
       <div className="section-header-left">
@@ -19,17 +33,12 @@ function AboutMe() {
       </div>
 
       <div className="about-me-grid">
-        {/* Main Bio */}
         <div className="about-me-card about-me-bio-card">
           <div className="about-me-avatar-row">
             <div>
               <h3 className="about-me-name">Killian Torrell Fernández</h3>
-              <p className="about-me-location">
-                📍 Reus, Tarragona (Catalonia, Spain)
-              </p>
-              <span className="about-me-status-chip">
-                🟢 Available for work
-              </span>
+              <p className="about-me-location">📍 {locationText}</p>
+              <span className="about-me-status-chip">🟢 {statusText}</span>
             </div>
           </div>
 
@@ -40,7 +49,6 @@ function AboutMe() {
           </div>
         </div>
 
-        {/* Pillars & Interests */}
         <div className="about-me-interests-column">
           <div className="interest-item-card">
             <div className="interest-icon-wrap" style={{ background: "rgba(56, 189, 248, 0.12)", color: "#38bdf8" }}>

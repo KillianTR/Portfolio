@@ -2,18 +2,32 @@ import { createContext, useContext, useState, useEffect } from "react";
 
 const AppContext = createContext();
 
+const SUPPORTED_LANGS = ["en", "es", "ca"];
+
 export function AppProvider({ children }) {
-  // Site language is unified to English
-  const [lang, setLang] = useState("en");
+  // Language: 'en' (English, default), 'es' (Español), or 'ca' (Català)
+  const [lang, setLangState] = useState(() => {
+    const saved = localStorage.getItem("killiantr_lang_v2");
+    if (saved && SUPPORTED_LANGS.includes(saved)) {
+      return saved;
+    }
+    return "en";
+  });
 
   // Theme: 'dark' or 'light'
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("killiantr_theme") || "dark";
   });
 
+  const setLang = (nextLang) => {
+    if (SUPPORTED_LANGS.includes(nextLang)) {
+      setLangState(nextLang);
+    }
+  };
+
   useEffect(() => {
-    document.documentElement.lang = "en";
-    localStorage.setItem("killiantr_lang", "en");
+    localStorage.setItem("killiantr_lang_v2", lang);
+    document.documentElement.lang = lang;
   }, [lang]);
 
   useEffect(() => {
@@ -29,7 +43,10 @@ export function AppProvider({ children }) {
   }, [theme]);
 
   const toggleLang = () => {
-    setLang("en");
+    setLangState((prev) => {
+      const idx = SUPPORTED_LANGS.indexOf(prev);
+      return SUPPORTED_LANGS[(idx + 1) % SUPPORTED_LANGS.length];
+    });
   };
 
   const toggleTheme = () => {
