@@ -5473,6 +5473,14 @@ body.light-mode .back-to-top-btn:hover .back-to-top-icon {
 
 }
 
+.victor-social-btn.highlight-speclab:hover {
+
+  border-color: #00d9c8;
+
+  box-shadow: 0 0 16px rgba(0, 217, 200, 0.35);
+
+}
+
 
 
 .victor-social-btn.cv-btn:hover {

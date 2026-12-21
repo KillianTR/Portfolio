@@ -6,28 +6,27 @@ import { translations } from "../translations/translations";
 
 function Footer({ onOpenCvModal }) {
   const { lang } = useApp();
-  const t = translations[lang] || translations.es;
+  const t = translations[lang] || translations.en;
 
   return (
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-brand">
           <div className="footer-logo-row">
-            <img src="/KTR-logo.png" alt="Logo Killian" className="footer-logo-img" />
+            <img src="/KTR-logo.png" alt="Killian Logo" className="footer-logo-img" />
             <span className="footer-name">Killian Torrell Fernández</span>
           </div>
           <p className="footer-tagline">
-            {lang === "es"
-              ? "Desarrollador Web Full Stack & Técnico Informático • Reus, Tarragona."
-              : "Desenvolupador Web Full Stack & Tècnic Informàtic • Reus, Tarragona."}
+            Full-Stack Developer & Software Builder • Reus, Tarragona.
           </p>
         </div>
 
         <div className="footer-nav-col">
-          <h4>{lang === "es" ? "Navegación" : "Navegació"}</h4>
+          <h4>Navigation</h4>
           <a href="#inicio">{t.nav.home}</a>
-          <a href="#experiencia">{t.nav.experience}</a>
+          <a href="#trayectoria">{t.nav.journey}</a>
           <a href="#proyectos">{t.nav.projects}</a>
+          <a href="#experiencia">{t.nav.experience}</a>
           <a href="#formacion">{t.nav.education}</a>
           <a href="#sobre-mi">{t.nav.about}</a>
           {/* <Link to="/newsletter">{t.nav.newsletter}</Link> */}
@@ -35,7 +34,7 @@ function Footer({ onOpenCvModal }) {
         </div>
 
         <div className="footer-social-col">
-          <h4>{lang === "es" ? "Contacto & Redes" : "Contacte & Xarxes"}</h4>
+          <h4>Contact & Socials</h4>
           <div className="footer-social-links">
             <a
               href="https://www.linkedin.com/in/killiantorrell/"
@@ -66,7 +65,7 @@ function Footer({ onOpenCvModal }) {
               <SiPatreon style={{ color: "#ff424d", marginRight: 6 }} /> Patreon
             </a>
             <a href="#contacto">
-              <FiMail style={{ color: "#38bdf8", marginRight: 6 }} /> {lang === "es" ? "Formulario de Contacto" : "Formulari de Contacte"}
+              <FiMail style={{ color: "#38bdf8", marginRight: 6 }} /> Contact Form
             </a>
           </div>
 
@@ -81,7 +80,7 @@ function Footer({ onOpenCvModal }) {
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} Killian Torrell Fernández. React & Vite.</p>
         <p className="footer-motto">
-          {lang === "es" ? '"Mejorando un 1% cada día"' : '"Millorant un 1% cada dia"'}
+          "Getting 1% better every day"
           <FiHeart style={{ color: "#f43f5e", marginLeft: 6, verticalAlign: "middle" }} />
         </p>
       </div>

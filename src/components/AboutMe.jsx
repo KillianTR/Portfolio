@@ -5,7 +5,7 @@ import { translations } from "../translations/translations";
 
 function AboutMe() {
   const { lang } = useApp();
-  const t = translations[lang] || translations.es;
+  const t = translations[lang] || translations.en;
 
   return (
     <section className="section about-me-section" id="sobre-mi">
@@ -19,16 +19,16 @@ function AboutMe() {
       </div>
 
       <div className="about-me-grid">
-        {/* Bio Principal */}
+        {/* Main Bio */}
         <div className="about-me-card about-me-bio-card">
           <div className="about-me-avatar-row">
             <div>
               <h3 className="about-me-name">Killian Torrell Fernández</h3>
               <p className="about-me-location">
-                📍 {lang === "es" ? "Reus, Tarragona (Cataluña, España)" : "Reus, Tarragona (Catalunya, Espanya)"}
+                📍 Reus, Tarragona (Catalonia, Spain)
               </p>
               <span className="about-me-status-chip">
-                🟢 {lang === "es" ? "Disponible para trabajar" : "Disponible per treballar"}
+                🟢 Available for work
               </span>
             </div>
           </div>
@@ -40,7 +40,7 @@ function AboutMe() {
           </div>
         </div>
 
-        {/* Pilares & Qué me gusta */}
+        {/* Pillars & Interests */}
         <div className="about-me-interests-column">
           <div className="interest-item-card">
             <div className="interest-icon-wrap" style={{ background: "rgba(56, 189, 248, 0.12)", color: "#38bdf8" }}>

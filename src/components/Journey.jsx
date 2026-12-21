@@ -4,7 +4,7 @@ import { translations } from "../translations/translations";
 
 function Journey() {
   const { lang } = useApp();
-  const t = translations[lang] || translations.es;
+  const t = translations[lang] || translations.en;
   const levels = t.journey.levels;
 
   return (

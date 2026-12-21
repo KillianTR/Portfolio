@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FiDownload, FiMenu, FiX, FiGlobe, FiSun, FiMoon } from "react-icons/fi";
+import { FiDownload, FiMenu, FiX, FiSun, FiMoon } from "react-icons/fi";
 import { useApp } from "../context/AppContext";
 import { translations } from "../translations/translations";
 
@@ -11,11 +11,11 @@ function Navbar({ onOpenCvModal }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const { lang, toggleLang, theme, toggleTheme } = useApp();
-  const t = translations[lang] || translations.es;
+  const { lang, theme, toggleTheme } = useApp();
+  const t = translations[lang] || translations.en;
 
   useEffect(() => {
-    if (location.pathname === "/recomendaciones") {
+    if (location.pathname === "/recomendaciones" || location.pathname === "/recommendations") {
       setActiveSection("recomendaciones");
       return;
     }
@@ -68,12 +68,12 @@ function Navbar({ onOpenCvModal }) {
         <Link to="/" className="navbar-logo" onClick={() => setMobileMenuOpen(false)}>
           <img
             src="/KTR-logo.png"
-            alt="Logo Killian Torrell"
+            alt="Killian Torrell Logo"
             className="navbar-logo-img"
           />
         </Link>
 
-        {/* Enlaces de escritorio con detección de sección activa */}
+        {/* Desktop navigation links with active section detection */}
         <nav className="navbar-links">
           <button
             onClick={() => handleNavClick("#inicio")}
@@ -120,14 +120,18 @@ function Navbar({ onOpenCvModal }) {
           </Link> */}
           <Link
             to="/recomendaciones"
-            className={`nav-link-route ${location.pathname === "/recomendaciones" ? "active" : ""}`}
+            className={`nav-link-route ${
+              location.pathname === "/recomendaciones" || location.pathname === "/recommendations"
+                ? "active"
+                : ""
+            }`}
             onClick={() => setMobileMenuOpen(false)}
           >
             <span className="nav-btn-text">{t.nav.recommendations}</span>
           </Link>
         </nav>
 
-        {/* Acciones derecha: Contacto, Selector de Idioma (Mundo), Modo Oscuro/Claro y Descargar CV */}
+        {/* Right actions: Contact, Theme Toggle, and Download CV */}
         <div className="navbar-actions">
           <button
             onClick={() => handleNavClick("#contacto")}
@@ -136,23 +140,12 @@ function Navbar({ onOpenCvModal }) {
             <span className="nav-btn-text">{t.nav.contact}</span>
           </button>
 
-          {/* Selector de idioma con icono del mundo */}
-          <button
-            onClick={toggleLang}
-            className="btn-header-control btn-lang-toggle"
-            title={lang === "es" ? "Canviar a Català" : "Cambiar a Castellano"}
-            aria-label="Cambiar idioma"
-          >
-            <FiGlobe className="header-control-icon" />
-            <span className="lang-code-text">{lang === "es" ? "ES" : "CA"}</span>
-          </button>
-
-          {/* Interruptor Modo Claro / Modo Oscuro */}
+          {/* Light / Dark Mode Switch */}
           <button
             onClick={toggleTheme}
             className="btn-header-control btn-theme-toggle"
-            title={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-            aria-label="Cambiar modo de color"
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label="Toggle color theme"
           >
             {theme === "dark" ? (
               <FiSun className="header-control-icon theme-sun-icon" />
@@ -165,7 +158,7 @@ function Navbar({ onOpenCvModal }) {
             <button
               onClick={onOpenCvModal}
               className="btn-cv-navbar"
-              aria-label="Descargar currículum"
+              aria-label="Download resume"
             >
               <FiDownload style={{ marginRight: 6 }} />
               {t.nav.cvBtn}
@@ -175,33 +168,28 @@ function Navbar({ onOpenCvModal }) {
           <button
             className="mobile-menu-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Abrir menú"
+            aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <FiX /> : <FiMenu />}
           </button>
         </div>
       </div>
 
-      {/* Menú Móvil Desplegable */}
+      {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="mobile-dropdown-menu">
-          {/* Controles móvil de idioma y tema */}
+          {/* Mobile theme control */}
           <div className="mobile-controls-row">
-            <button onClick={toggleLang} className="mobile-control-pill">
-              <FiGlobe style={{ marginRight: 6 }} />
-              <span>Idioma: {lang === "es" ? "Castellano (ES)" : "Català (CA)"}</span>
-            </button>
-
             <button onClick={toggleTheme} className="mobile-control-pill">
               {theme === "dark" ? (
                 <>
                   <FiSun style={{ marginRight: 6, color: "#facc15" }} />
-                  <span>Modo claro</span>
+                  <span>Light mode</span>
                 </>
               ) : (
                 <>
                   <FiMoon style={{ marginRight: 6, color: "#38bdf8" }} />
-                  <span>Modo oscuro</span>
+                  <span>Dark mode</span>
                 </>
               )}
             </button>

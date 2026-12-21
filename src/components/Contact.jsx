@@ -3,14 +3,11 @@ import {
   FiMail,
   FiSend,
   FiCheck,
-  FiCopy,
-  FiPhone,
   FiMapPin,
   FiLinkedin,
   FiGithub,
   FiDownload,
   FiLock,
-  FiArrowUpRight,
 } from "react-icons/fi";
 import { SiDiscord } from "react-icons/si";
 import { useApp } from "../context/AppContext";
@@ -24,7 +21,7 @@ function Contact({ onOpenCvModal }) {
   const [emailCopied, setEmailCopied] = useState(false);
 
   const { lang } = useApp();
-  const t = translations[lang] || translations.es;
+  const t = translations[lang] || translations.en;
 
   const handleCopyEmail = (e) => {
     e.preventDefault();
@@ -37,7 +34,7 @@ function Contact({ onOpenCvModal }) {
     e.preventDefault();
     setSending(true);
 
-    // Si el campo trampa (honeypot) fue rellenado por un bot, simular envío sin disparar nada
+    // Anti-spam honeypot check
     if (formData.honeypot && formData.honeypot.trim() !== "") {
       setTimeout(() => {
         setSent(true);
@@ -54,10 +51,10 @@ function Contact({ onOpenCvModal }) {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          Nombre: formData.name,
+          Name: formData.name,
           Email: formData.email,
-          Mensaje: formData.message,
-          _subject: `Nuevo mensaje de ${formData.name} desde Portfolio`,
+          Message: formData.message,
+          _subject: `New message from ${formData.name} via Portfolio`,
           _captcha: "false",
           _honey: formData.honeypot || "",
         }),
@@ -68,7 +65,7 @@ function Contact({ onOpenCvModal }) {
       } else {
         const contactEmail = getContactEmail();
         window.open(
-          `mailto:${contactEmail}?subject=Contacto Portfolio - ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}`,
+          `mailto:${contactEmail}?subject=Portfolio Contact - ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}`,
           "_blank"
         );
         setSent(true);
@@ -76,7 +73,7 @@ function Contact({ onOpenCvModal }) {
     } catch (err) {
       const contactEmail = getContactEmail();
       window.open(
-        `mailto:${contactEmail}?subject=Contacto Portfolio - ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}`,
+        `mailto:${contactEmail}?subject=Portfolio Contact - ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}`,
         "_blank"
       );
       setSent(true);
@@ -96,7 +93,7 @@ function Contact({ onOpenCvModal }) {
         <p className="projects-description-v2">{t.contact.subtitle}</p>
       </div>
 
-      {/* Tarjeta destacada estilo Victor in Public (Let's talk con Discord y Email) */}
+      {/* Featured Discord & Email Card */}
       <div className="victor-talk-card">
         <p className="victor-talk-text">{t.contact.talkText}</p>
         <div className="victor-talk-buttons">
@@ -113,12 +110,12 @@ function Contact({ onOpenCvModal }) {
           <button
             onClick={handleCopyEmail}
             className="btn-victor-email"
-            title="Copiar email o escribir a killiantorrell@gmail.com"
+            title="Copy email address killiantorrell@gmail.com"
           >
             {emailCopied ? (
               <>
                 <FiCheck style={{ color: "#10b981", marginRight: 8 }} />
-                <span>{lang === "es" ? "¡Copiado!" : "Copiat!"}</span>
+                <span>Copied!</span>
               </>
             ) : (
               <span>killiantorrell@gmail.com</span>
@@ -128,7 +125,7 @@ function Contact({ onOpenCvModal }) {
       </div>
 
       <div className="contact-grid">
-        {/* Formulario de contacto directo */}
+        {/* Direct Contact Form */}
         <div className="contact-form-card">
           <h3>{t.contact.formTitle}</h3>
           <p className="form-subtitle">{t.contact.formSubtitle}</p>
@@ -151,7 +148,7 @@ function Contact({ onOpenCvModal }) {
               <input
                 id="email"
                 type="email"
-                placeholder="ejemplo@empresa.com"
+                placeholder="you@company.com"
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -170,7 +167,7 @@ function Contact({ onOpenCvModal }) {
               ></textarea>
             </div>
 
-            {/* Campo trampa antispam (Honeypot invisible para humanos, bloquea bots) */}
+            {/* Anti-spam honeypot field */}
             <input
               type="text"
               name="_honey"
@@ -189,13 +186,13 @@ function Contact({ onOpenCvModal }) {
             >
               <FiSend style={{ marginRight: 8 }} />
               {sending
-                ? (lang === "es" ? "Enviando mensaje..." : "Enviant missatge...")
+                ? "Sending message..."
                 : sent
-                ? (lang === "es" ? "¡Mensaje enviado con éxito!" : "Missatge enviat amb èxit!")
+                ? "Message sent!"
                 : t.contact.sendBtn}
             </button>
 
-            {/* Aviso de Privacidad y Datos Sensibles */}
+            {/* Privacy Notice */}
             <p className="form-privacy-note">
               <FiLock style={{ marginRight: 6, flexShrink: 0 }} />
               <span>{t.contact.privacyNotice}</span>
@@ -204,15 +201,13 @@ function Contact({ onOpenCvModal }) {
             {sent && (
               <p className="form-success-note">
                 <FiCheck style={{ marginRight: 6, color: "#10b981" }} />
-                {lang === "es"
-                  ? "Gracias por escribir. Te responderé directamente a tu correo."
-                  : "Gràcies per escriure. Et respondré directament al teu correu."}
+                Thanks for reaching out. I'll reply directly to your email soon.
               </p>
             )}
           </form>
         </div>
 
-        {/* Canales Directos y Accesos Rápidos */}
+        {/* Direct Channels & Quick Links */}
         <div className="contact-channels-column">
           <div className="contact-social-grid">
             <a
@@ -250,13 +245,13 @@ function Contact({ onOpenCvModal }) {
                 <FiMapPin />
               </div>
               <div className="social-card-info">
-                <strong>{lang === "es" ? "Disponibilidad Laboral" : "Disponibilitat Laboral"}</strong>
-                <span>Presencial / Híbrido / Remoto</span>
+                <strong>Work Availability</strong>
+                <span>On-site / Hybrid / Remote</span>
               </div>
             </div>
           </div>
 
-          {/* Botón Descarga de CV */}
+          {/* CV Download Box */}
           {onOpenCvModal && (
             <div className="contact-cv-box">
               <div>

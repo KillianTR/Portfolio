@@ -1,15 +1,13 @@
 const posts = [
   {
-    title: "Cómo automatizo tareas repetitivas con Python",
-    description:
-      "Pequeños scripts que ahorran horas a la semana en tareas de oficina.",
-    meta: "4 min de lectura",
+    title: "How I automate repetitive office tasks with Python",
+    description: "Small, practical scripts that save hours every week.",
+    meta: "4 min read",
   },
   {
-    title: "Lo que aprendí creando mi primer portfolio en React",
-    description:
-      "Dejar de mirar tutoriales y ensuciarse las manos con un proyecto real.",
-    meta: "6 min de lectura",
+    title: "What I learned building my first React portfolio",
+    description: "Moving past tutorials and shipping a real project from scratch.",
+    meta: "6 min read",
   },
 ];
 
@@ -17,10 +15,10 @@ function Process() {
   return (
     <section className="section section-alt">
       <div className="section-header">
-        <h2>Documentando el proceso</h2>
+        <h2>Documenting the process</h2>
         <p>
-          Me gusta registrar lo que voy construyendo: qué funciona, qué no,
-          y qué volvería a hacer distinto.
+          I like keeping notes on what I build — what works, what doesn't,
+          and what I would do differently next time.
         </p>
       </div>
       <div className="cards-list">

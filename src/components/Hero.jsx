@@ -9,14 +9,20 @@ import { translations } from "../translations/translations";
 
 function Hero({ onOpenCvModal }) {
   const { lang } = useApp();
-  const t = translations[lang] || translations.es;
+  const t = translations[lang] || translations.en;
 
   const snapshots = [
     {
-      title: "PitWindow (Microsoft Store)",
-      category: "Flagship",
+      title: "PitWindow (pitwindow.app)",
+      category: "#1 Flagship",
       image: "/pitwindow-preview.webp",
       link: "https://pitwindow.app",
+    },
+    {
+      title: "SpecLab Setups (speclabsetups.com)",
+      category: "#1 Flagship",
+      image: "/speclab-preview.png",
+      link: "https://speclabsetups.com",
     },
     {
       title: "StradiFans (Simracing Paddock)",
@@ -31,7 +37,7 @@ function Hero({ onOpenCvModal }) {
       link: "https://www.patreon.com/Vznum/posts/minimalist-hud-3-173945006",
     },
     {
-      title: "Karting Calafat (Circuito 3D)",
+      title: "Karting Calafat (3D Track)",
       category: "Blender 3D",
       image: "/karting-calafat-preview.jpg",
       link: "https://www.overtake.gg/downloads/karting-calafat.88434/",
@@ -66,7 +72,7 @@ function Hero({ onOpenCvModal }) {
         </span>
       </div>
 
-      {/* Main Intro Layout: Text + Avatar */}
+      {/* Main Intro Layout */}
       <div className="victor-hero-grid">
         <div className="victor-hero-content">
           <p className="victor-hero-kicker">{t.hero.kicker}</p>
@@ -77,8 +83,8 @@ function Hero({ onOpenCvModal }) {
           <p className="victor-hero-tagline">{t.hero.tagline}</p>
           <p className="victor-hero-bio">{t.hero.subtitle}</p>
 
-          {/* Socials & Quick Actions Bar (1:1 con victorinpublic.com) */}
-          <nav aria-label="Socials" className="victor-social-strip">
+          {/* Socials & Flagship Quick Actions Bar */}
+          <nav aria-label="Socials and Flagship Projects" className="victor-social-strip">
             <a
               href="https://discord.gg/MJmPrC2sNZ"
               target="_blank"
@@ -127,8 +133,8 @@ function Hero({ onOpenCvModal }) {
               href="https://pitwindow.app"
               target="_blank"
               rel="noreferrer"
-              aria-label="PitWindow (Microsoft Store)"
-              title="PitWindow (pitwindow.app)"
+              aria-label="PitWindow (pitwindow.app)"
+              title="PitWindow — pitwindow.app"
               className="victor-social-btn highlight-pitwindow"
             >
               <img
@@ -138,11 +144,26 @@ function Hero({ onOpenCvModal }) {
               />
             </a>
 
+            <a
+              href="https://speclabsetups.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="SpecLab Setups (speclabsetups.com)"
+              title="SpecLab Setups — speclabsetups.com"
+              className="victor-social-btn highlight-speclab"
+            >
+              <img
+                src="/speclab-icon.png"
+                alt="SpecLab Setups"
+                className="victor-social-img"
+              />
+            </a>
+
             <button
               onClick={onOpenCvModal}
               className="victor-social-btn cv-btn"
-              aria-label="Descargar CV en PDF"
-              title="Descargar CV (PDF)"
+              aria-label="Download Resume (PDF)"
+              title="Download CV (PDF)"
             >
               <FiDownload className="victor-social-icon" />
             </button>
@@ -151,7 +172,7 @@ function Hero({ onOpenCvModal }) {
       </div>
 
       {/* Snapshot Scroller / Marquee Showcase */}
-      <div className="victor-scroller-wrap" aria-label="Galería de proyectos">
+      <div className="victor-scroller-wrap" aria-label="Projects Showcase">
         <div className="victor-scroller-track">
           <div className="victor-scroller-group">
             {snapshots.map((item, idx) => (

@@ -3,18 +3,17 @@ import { createContext, useContext, useState, useEffect } from "react";
 const AppContext = createContext();
 
 export function AppProvider({ children }) {
-  // Idioma: 'es' (Castellano) o 'ca' (Català)
-  const [lang, setLang] = useState(() => {
-    return localStorage.getItem("killiantr_lang") || "es";
-  });
+  // Site language is unified to English
+  const [lang, setLang] = useState("en");
 
-  // Tema: 'dark' o 'light'
+  // Theme: 'dark' or 'light'
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("killiantr_theme") || "dark";
   });
 
   useEffect(() => {
-    localStorage.setItem("killiantr_lang", lang);
+    document.documentElement.lang = "en";
+    localStorage.setItem("killiantr_lang", "en");
   }, [lang]);
 
   useEffect(() => {
@@ -30,7 +29,7 @@ export function AppProvider({ children }) {
   }, [theme]);
 
   const toggleLang = () => {
-    setLang((prev) => (prev === "es" ? "ca" : "es"));
+    setLang("en");
   };
 
   const toggleTheme = () => {
@@ -60,4 +59,3 @@ export function useApp() {
   }
   return context;
 }
-

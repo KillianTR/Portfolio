@@ -5,21 +5,23 @@ import {
   SiPython,
   SiTailwindcss,
   SiWordpress,
-  SiPhp,
   SiCisco,
   SiPostgresql,
-  SiMysql,
   SiDotnet,
   SiNextdotjs,
   SiGit,
+  SiCloudflare,
+  SiRust,
 } from "react-icons/si";
 import { FaJava, FaLinux, FaWindows } from "react-icons/fa6";
 import { VscAzure } from "react-icons/vsc";
 import { FiServer, FiTerminal } from "react-icons/fi";
 
 const skills = [
-  { name: "Administración de Sistemas", icon: <FiServer style={{ color: "#38bdf8" }} /> },
+  { name: "Systems Administration", icon: <FiServer style={{ color: "#38bdf8" }} /> },
   { name: "Active Directory", icon: <FaWindows style={{ color: "#00a4ef" }} /> },
+  { name: "Rust / Tauri", icon: <SiRust style={{ color: "#f97316" }} /> },
+  { name: "Cloudflare Pages & Workers", icon: <SiCloudflare style={{ color: "#f38020" }} /> },
   { name: "C# / .NET 8", icon: <SiDotnet style={{ color: "#512bd4" }} /> },
   { name: "React", icon: <SiReact style={{ color: "#61dafb" }} /> },
   { name: "Next.js", icon: <SiNextdotjs style={{ color: "var(--accent)" }} /> },
@@ -42,7 +44,7 @@ function TechTicker() {
     <section className="tech-ticker-section">
       <div className="tech-ticker-label">
         <span className="ticker-pulse-dot"></span>
-        <span>Stack Tecnológico & Certificaciones</span>
+        <span>Tech Stack & Certifications</span>
       </div>
       <div className="tech-ticker-slider">
         <div className="tech-ticker-track">
@@ -59,4 +61,3 @@ function TechTicker() {
 }
 
 export default TechTicker;
-

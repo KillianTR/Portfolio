@@ -4,13 +4,13 @@ function BlogPage() {
   return (
     <section className="page">
       <div className="page-back">
-        <Link to="/">← Volver al inicio</Link>
+        <Link to="/">← Back to home</Link>
       </div>
       <header className="page-header">
         <h1>Blog</h1>
         <p>
-          Artículos sobre desarrollo web, automatización, productividad y cosas
-          que voy aprendiendo por el camino.
+          Articles on web development, automation, productivity, and lessons
+          learned along the way.
         </p>
       </header>
     </section>

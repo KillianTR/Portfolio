@@ -6,7 +6,7 @@ export default function ScrollFeatures() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const { lang } = useApp();
-  const t = translations[lang] || translations.es;
+  const t = translations[lang] || translations.en;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,20 +36,20 @@ export default function ScrollFeatures() {
 
   return (
     <>
-      {/* Barra superior indicadora de progreso de lectura */}
+      {/* Top reading progress indicator bar */}
       <div
         className="reading-progress-bar"
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
 
-      {/* Botón flotante para subir arriba */}
+      {/* Floating back-to-top button */}
       <button
         type="button"
         onClick={scrollToTop}
         className={`back-to-top-btn ${showScrollTop ? "visible" : ""}`}
-        aria-label={t.nav?.backToTop || "Volver arriba"}
-        title={t.nav?.backToTop || "Volver arriba"}
+        aria-label={t.nav?.backToTop || "Back to top"}
+        title={t.nav?.backToTop || "Back to top"}
       >
         <svg
           viewBox="0 0 24 24"

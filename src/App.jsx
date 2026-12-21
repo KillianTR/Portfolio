@@ -39,12 +39,17 @@ function App() {
           <Routes>
             <Route path="/" element={<Home onOpenCvModal={openCvModal} />} />
             <Route path="/recomendaciones" element={<RecommendationsPage />} />
+            <Route path="/recommendations" element={<RecommendationsPage />} />
             <Route path="/newsletter" element={<NewsletterPage />} />
-            {/* Rutas de acceso directo para RRHH */}
+            {/* Direct section routes */}
             <Route path="/experiencia" element={<Home onOpenCvModal={openCvModal} />} />
+            <Route path="/experience" element={<Home onOpenCvModal={openCvModal} />} />
             <Route path="/proyectos" element={<Home onOpenCvModal={openCvModal} />} />
+            <Route path="/projects" element={<Home onOpenCvModal={openCvModal} />} />
             <Route path="/sobre-mi" element={<Home onOpenCvModal={openCvModal} />} />
+            <Route path="/about" element={<Home onOpenCvModal={openCvModal} />} />
             <Route path="/contacto" element={<Home onOpenCvModal={openCvModal} />} />
+            <Route path="/contact" element={<Home onOpenCvModal={openCvModal} />} />
           </Routes>
         </main>
         <Footer onOpenCvModal={openCvModal} />

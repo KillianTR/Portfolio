@@ -4,13 +4,13 @@ function StartupPage() {
   return (
     <section className="page">
       <div className="page-back">
-        <Link to="/">← Volver al inicio</Link>
+        <Link to="/">← Back to home</Link>
       </div>
       <header className="page-header">
         <h1>Startup</h1>
         <p>
-          Aquí iré contando mis proyectos, ideas y experimentos relacionados con
-          emprendimiento y producto digital.
+          Notes on my digital products, indie experiments, and building software
+          from idea to launch.
         </p>
       </header>
     </section>
