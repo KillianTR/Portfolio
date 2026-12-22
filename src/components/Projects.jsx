@@ -41,7 +41,7 @@ const softwareProducts = [
       es: "#1 FLAGSHIP",
       ca: "#1 FLAGSHIP",
     },
-    platformBadge: "Windows · pitwindow.app",
+    platformBadge: "Rust · Tauri · Cloudflare D1 · Paddle",
     description: {
       en: "Modern TV broadcast-style overlay suite (31+ widgets) for iRacing, Le Mans Ultimate, ACC, Assetto Corsa & RaceRoom — featuring VR, OBS stream overlays, fuel calculator, and race cards.",
       es: "Suite moderna de más de 31 overlays estilo TV broadcast para iRacing, Le Mans Ultimate, ACC, Assetto Corsa y RaceRoom — con VR, overlays para OBS, calculadora de combustible y race cards.",
@@ -74,7 +74,7 @@ const softwareProducts = [
       es: "#1 FLAGSHIP",
       ca: "#1 FLAGSHIP",
     },
-    platformBadge: "Web Platform · iRacing",
+    platformBadge: "React · Vite · Cloudflare · Stripe",
     description: {
       en: "Weekly iRacing setup platform built in the lab — ready-to-race setups for GT Sprint, Production Car Challenge, Porsche Cup & IMSA GT3, released a full week before every race.",
       es: "Plataforma semanal de setups para iRacing creados en el laboratorio — setups listos para correr en GT Sprint, Production Car Challenge, Porsche Cup e IMSA GT3, publicados una semana antes de cada carrera.",

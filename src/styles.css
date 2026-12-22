@@ -1309,7 +1309,7 @@ button:focus-visible {
   width: max-content;
   gap: 14px;
   padding: 4px 0;
-  animation: tickerScroll 32s linear infinite;
+  animation: tickerScroll 55s linear infinite;
 }
 
 .tech-ticker-track:hover {

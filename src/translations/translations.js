@@ -22,7 +22,7 @@ export const translations = {
       titleSuffix: "Torrell",
       tagline: "I build software, desktop tools, and web applications.",
       subtitle:
-        "Developer focused on performance, clean interfaces, and high-impact products. Currently building my #1 flagship platforms — PitWindow (pitwindow.app) and SpecLab Setups (speclabsetups.com) — alongside modern web apps with React, TypeScript, Rust, and Python. 1% better every day.",
+        "Developer focused on performance, clean interfaces, and high-impact products. Currently building my #1 flagship platforms — PitWindow (pitwindow.app) and SpecLab Setups (speclabsetups.com) — with React, TypeScript, Rust/Tauri, Electron, Cloudflare (Pages, Workers & D1), Stripe, and Paddle. 1% better every day.",
       ctaCv: "Download CV (PDF)",
       ctaContact: "Let's talk",
       ctaProjects: "View projects",
@@ -130,7 +130,7 @@ export const translations = {
       title: "About Me",
       subtitle:
         "Who I am, what drives me in tech, and what I bring to an engineering team.",
-      p1: "I'm a Full-Stack Web Developer and IT Systems Technician (ASIX & SMX). My main focus and passion is building clean, reliable software and web platforms (React, TypeScript, Java, Python, Rust/Tauri), backed by hands-on experience in high-responsibility corporate IT environments (AENA, AEQT, MediaMarkt) managing network infrastructure, Active Directory, and incident resolution.",
+      p1: "I'm a Full-Stack Web Developer and IT Systems Technician (ASIX & SMX). My main focus and passion is building fast, reliable software and SaaS platforms (React, TypeScript, Vite, Rust/Tauri, Electron, Cloudflare Pages/Workers/D1, Stripe, Paddle, Python), backed by hands-on experience in high-responsibility corporate IT environments (AENA, AEQT, MediaMarkt) managing network infrastructure, Active Directory, and incident resolution.",
       p2: "In parallel, I build and ship real-world products in public. Trained through an intensive Java Full-Stack bootcamp, I currently focus on my two #1 flagship platforms — PitWindow (pitwindow.app) and SpecLab Setups (speclabsetups.com) — along with community apps and telemetry tools.",
       p3: "I consider myself curious, resourceful, and driven by a '1% better every day' mindset: when I face something unfamiliar, I dig in, learn fast, and ship results.",
       interests: {
@@ -226,7 +226,7 @@ export const translations = {
       titleSuffix: "Torrell",
       tagline: "Creo software, herramientas de escritorio y aplicaciones web.",
       subtitle:
-        "Desarrollador enfocado en rendimiento, interfaces limpias y productos de alto impacto. Actualmente construyendo mis dos proyectos estrella nº1 — PitWindow (pitwindow.app) y SpecLab Setups (speclabsetups.com) — junto con aplicaciones web modernas con React, TypeScript, Rust y Python. Mentalidad de mejorar un 1% cada día.",
+        "Desarrollador enfocado en rendimiento, interfaces limpias y productos de alto impacto. Actualmente construyendo mis dos proyectos estrella nº1 — PitWindow (pitwindow.app) y SpecLab Setups (speclabsetups.com) — con React, TypeScript, Rust/Tauri, Electron, Cloudflare (Pages, Workers y D1), Stripe y Paddle. Mentalidad de mejorar un 1% cada día.",
       ctaCv: "Descargar CV (PDF)",
       ctaContact: "¿Hablamos?",
       ctaProjects: "Ver proyectos",
@@ -334,7 +334,7 @@ export const translations = {
       title: "Sobre Mí",
       subtitle:
         "Quién soy, qué me motiva en el sector tecnológico y qué busco aportar a un equipo.",
-      p1: "Soy desarrollador web full stack y técnico en sistemas (ASIX & SMX). Mi foco principal y vocación actual es la programación y la creación de aplicaciones y plataformas de software (React, TypeScript, Java, Python, Rust/Tauri), respaldado por una base técnica muy práctica adquirida en puestos de soporte IT corporativo de alta responsabilidad (como en AENA, AEQT y MediaMarkt), gestionando desde infraestructuras de red y Active Directory hasta resolución ágil de incidencias.",
+      p1: "Soy desarrollador web full stack y técnico en sistemas (ASIX & SMX). Mi foco principal y vocación actual es la programación y la creación de aplicaciones y plataformas SaaS (React, TypeScript, Vite, Rust/Tauri, Electron, Cloudflare Pages/Workers/D1, Stripe, Paddle y Python), respaldado por una base técnica muy práctica adquirida en puestos de soporte IT corporativo de alta responsabilidad (como en AENA, AEQT y MediaMarkt), gestionando desde infraestructuras de red y Active Directory hasta resolución ágil de incidencias.",
       p2: "En paralelo, mi gran pasión y foco de proyección es el desarrollo de productos reales en público. Me formé a través de un bootcamp intensivo en Java Full Stack y actualmente lidero mis dos proyectos nº1: PitWindow (pitwindow.app) y SpecLab Setups (speclabsetups.com), junto a otras herramientas de simracing y apps web.",
       p3: "Me defino como una persona curiosa, resolutiva y con una mentalidad orientada al '1% mejor cada día': si hay algo que no sé, investigo, aprendo rápido y lo pongo en práctica.",
       interests: {
@@ -430,7 +430,7 @@ export const translations = {
       titleSuffix: "Torrell",
       tagline: "Creo software, eines d'escriptori i aplicacions web.",
       subtitle:
-        "Desenvolupador enfocat en rendiment, interfícies netes i productes d'alt impacte. Actualment construint els meus dos projectes estrella nº1 — PitWindow (pitwindow.app) i SpecLab Setups (speclabsetups.com) — juntament amb aplicacions web modernes amb React, TypeScript, Rust i Python. Mentalitat de millorar un 1% cada dia.",
+        "Desenvolupador enfocat en rendiment, interfícies netes i productes d'alt impacte. Actualment construint els meus dos projectes estrella nº1 — PitWindow (pitwindow.app) i SpecLab Setups (speclabsetups.com) — amb React, TypeScript, Rust/Tauri, Electron, Cloudflare (Pages, Workers i D1), Stripe i Paddle. Mentalitat de millorar un 1% cada dia.",
       ctaCv: "Descarregar CV (PDF)",
       ctaContact: "Parlem?",
       ctaProjects: "Veure projectes",
@@ -538,7 +538,7 @@ export const translations = {
       title: "Sobre Mi",
       subtitle:
         "Qui soc, què em motiva en el sector tecnològic i què busco aportar a un equip.",
-      p1: "Soc desenvolupador web full stack i tècnic en sistemes (ASIX & SMX). El meu focus principal i vocació actual és la programació i la creació d'aplicacions i plataformes de programari (React, TypeScript, Java, Python, Rust/Tauri), recolzat per una base tècnica molt pràctica adquirida en llocs de suport TI corporatiu d'alta responsabilitat (com a AENA, AEQT i MediaMarkt), gestionant des d'infraestructures de xarxa i Active Directory fins a resolució àgil d'incidències.",
+      p1: "Soc desenvolupador web full stack i tècnic en sistemes (ASIX & SMX). El meu focus principal i vocació actual és la programació i la creació d'aplicacions i plataformes SaaS (React, TypeScript, Vite, Rust/Tauri, Electron, Cloudflare Pages/Workers/D1, Stripe, Paddle i Python), recolzat per una base tècnica molt pràctica adquirida en llocs de suport TI corporatiu d'alta responsabilitat (com a AENA, AEQT i MediaMarkt), gestionant des d'infraestructures de xarxa i Active Directory fins a resolució àgil d'incidències.",
       p2: "En paral·lel, la meva gran passió i focus de projecció és el desenvolupament de productes reals en públic. Em vaig formar mitjançant un bootcamp intensiu en Java Full Stack i actualment lidero els meus dos projectes nº1: PitWindow (pitwindow.app) i SpecLab Setups (speclabsetups.com), juntament amb altres eines de simracing i apps web.",
       p3: "Em defineixo com una persona curiosa, resolutiva i amb una mentalitat orientada a 'millorar un 1% cada dia': si hi ha alguna cosa que no sé, investigo, aprenc ràpid i ho poso en pràctica.",
       interests: {
